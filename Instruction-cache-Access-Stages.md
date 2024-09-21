@@ -3,4 +3,9 @@ Cache access takes 3 stages to handle. This is because the cache is designed usi
 2. Capture cache output to register
 3. Tag compare and send AXI request on miss
 
-Since a cache miss will occur in the 3rd stage, a separate set of registers is needed to store the 1st and 2nd stage data while you wait. 
+When a cache miss occurs, the outputs of stage 1 will be stored in a temporary register, as when the new line is placed into the cache, it will overwrite the stalled line. As a result, the miss process looks like:
+1. Miss occurs, back up I-cache output, stall the rest.
+2. Wait for fetched line
+3. Fetched line received and inputted into cache
+4. Back up placed into register used for comparing, works normally
+There is a minimum of 4 cycles of stalling on a miss (but probably more)
